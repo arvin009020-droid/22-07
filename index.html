@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22:07 ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #35101e, #090609 75%);
+    color: white;
+    font-family: Tahoma, sans-serif;
+    overflow-x: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+}
+
+.title {
+    color: #ff527b;
+    font-size: clamp(55px, 13vw, 78px);
+    direction: ltr;
+    text-shadow: 0 0 30px #ff174f;
+    margin-bottom: 22px;
+}
+
+.description {
+    color: #eac4d0;
+    line-height: 2.3;
+    font-size: 15px;
+}
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 35px 0;
+}
+
+.time-box {
+    background: #29121e;
+    border: 1px solid #713047;
+    border-radius: 15px;
+    padding: 17px 3px;
+    box-shadow: 0 0 18px #ff174f18;
+}
+
+.time-box span {
+    display: block;
+    color: #ff829f;
+    font-size: 26px;
+    direction: ltr;
+}
+
+.time-box small {
+    color: #d7b5c0;
+    font-size: 11px;
+}
+
+.waiting-text {
+    color: #ffb5c8;
+    margin-top: 25px;
+    line-height: 2;
+}
+
+/* قلب های متحرک */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff416d;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp 8s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* صفحه پاکت */
+
+.envelope {
+    width: 180px;
+    height: 125px;
+    margin: 40px auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ff527b, #a30c39);
+    box-shadow: 0 0 35px #ff174f70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    transition: .3s;
+    animation: envelopePulse 2s infinite;
+}
+
+.envelope:hover {
+    transform: scale(1.08);
+}
+
+@keyframes envelopePulse {
+    50% {
+        box-shadow: 0 0 55px #ff174f;
+    }
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-top: 65px solid #ff9ab1;
+    z-index: 1;
+}
+
+.envelope .emoji {
+    position: relative;
+    z-index: 2;
+    margin-top: 30px;
+}
+
+.tap-text {
+    color: #ffb5c8;
+    line-height: 2;
+}
+
+/* صفحه نامه */
+
+.letter {
+    background: linear-gradient(145deg, #fff2f4, #f2d9df);
+    color: #541b31;
+    border-radius: 20px;
+    padding: 28px 22px;
+    text-align: right;
+    line-height: 2.5;
+    box-shadow: 0 0 40px #ff174f55;
+    min-height: 250px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.letter h2 {
+    color: #ad234f;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#letterText {
+    font-size: 15px;
+}
+
+.signature {
+    color: #a51c49;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.final-heart {
+    font-size: 65px;
+    margin: 20px;
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg, #ff174f, #9c123b);
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 0 20px #ff174f55;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.footer {
+    color: #ff9bb4;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- صفحه اول: شمارش معکوس -->
+
+<section class="screen" id="waitingScreen">
+    <div class="container">
+
+        <h1 class="title">22:07 ❤️</h1>
+
+        <p class="description">
+            بعضی لحظه‌ها هیچ‌وقت فراموش نمی‌شن...<br>
+            لحظه‌ای که داستان ما شروع شد.
+        </p>
+
+        <div class="timer">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>روز</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>ساعت</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>دقیقه</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>ثانیه</small>
+            </div>
+
+        </div>
+
+        <p class="waiting-text">
+            یه سورپرایز کوچولو در انتظارته... ❤️
+            <br>
+            منتظر ساعت 22:07 باش.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- صفحه دوم: پاکت نامه -->
+
+<section class="screen" id="envelopeScreen">
+    <div class="container">
+
+        <h1 style="color:#ff6388;font-size:48px">
+            22:07
+        </h1>
+
+        <p class="description">
+            آیناز جان...<br>
+            یه چیزی از طرف اروین برای تو دارم 🥹
+        </p>
+
+        <div class="envelope" onclick="openLetter()">
+            <span class="emoji">💌</span>
+        </div>
+
+        <p class="tap-text">
+            برای باز کردن نامه روی پاکت بزن ❤️
+        </p>
+
+    </div>
+</section>
+
+
+<!-- صفحه سوم: نامه عاشقانه -->
+
+<section class="screen" id="letterScreen">
+    <div class="container">
+
+        <div class="letter">
+
+            <h2>برای دختر قشنگم ❤️</h2>
+
+            <div id="letterText"></div>
+
+            <div class="signature" id="signature"
+                 style="display:none">
+
+                از طرف اروین، برای آیناز ❤️
+                <br>
+                22:07 — آغاز یک خاطره
+
+            </div>
+
+        </div>
+
+        <div class="final-heart">❤️</div>
+
+        <button onclick="replayLetter()">
+            یه بار دیگه بخون ❤️
+        </button>
+
+        <p class="footer">
+            بعضی لحظه‌ها برای همیشه می‌مونن...
+        </p>
+
+    </div>
+</section>
+
+
+<script>
+
+// =================================
+// تنظیمات سایت
+// =================================
+
+// برای آزمایش، true باشد.
+// برای انتشار نهایی، حتماً false کن.
+
+const TEST_MODE = false;
+
+// تاریخ اصلی: 17 آذر 1405 ساعت 22:07 ایران
+const REAL_TARGET = Date.parse(
+    "2026-12-08T22:07:00+03:30"
+);
+
+// زمان آزمایشی: 10 ثانیه بعد
+const target = TEST_MODE
+    ? Date.now() + 10000
+    : REAL_TARGET;
+
+
+// =================================
+// متن نامه
+// =================================
+
+const message = `الهی قربونت بشممم...
+
+الهی قربون دختر قشنگم بشم!
+
+الان شدی آروین من،
+الان شدی دختر من،
+شدی همه وجودم... 😭🥹❤️
+
+شش ماهمون مبارک دختر قشنگممم!
+
+دورت بگردم، الهی قربون همه‌چیت بشم.
+
+ایشالا به پای هم پیر بشیم،
+موفق بشیم، درس بخونیم
+و به تمام آرزوهامون برسیم.
+
+دوست دارم سال‌های سال
+کنار هم ساعت 22:07 رو جشن بگیریم.
+
+قربونت بشم عشق مننن! ❤️`;
+
+
+// =================================
+// ابزارهای اصلی
+// =================================
+
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "2207_surprise_status";
+
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    $(id).classList.add("active");
+}
+
+
+// =================================
+// وضعیت سورپرایز
+// =================================
+
+let status = localStorage.getItem(STORAGE_KEY) || "waiting";
+
+let typingTimer = null;
+let timerInterval = null;
+let typingIndex = 0;
+
+
+// =================================
+// شمارش معکوس
+// =================================
+
+function updateTimer() {
+
+    // اگر سورپرایز قبلاً فعال شده، تایمر دیگر صفحه را تغییر نمی‌دهد.
+
+    if (status !== "waiting") {
+        return;
+    }
+
+    const distance = target - Date.now();
+
+    if (distance <= 0) {
+
+        clearInterval(timerInterval);
+
+        status = "envelope";
+        localStorage.setItem(STORAGE_KEY, status);
+
+        showScreen("envelopeScreen");
+
+        return;
+    }
+
+    $("days").textContent =
+        Math.floor(distance / 86400000);
+
+    $("hours").textContent =
+        Math.floor((distance % 86400000) / 3600000);
+
+    $("minutes").textContent =
+        Math.floor((distance % 3600000) / 60000);
+
+    $("seconds").textContent =
+        Math.floor((distance % 60000) / 1000);
+}
+
+
+// =================================
+// باز کردن نامه
+// =================================
+
+function openLetter() {
+
+    if (status !== "envelope") {
+        return;
+    }
+
+    status = "opened";
+
+    localStorage.setItem(STORAGE_KEY, status);
+
+    showScreen("letterScreen");
+
+    replayLetter();
+}
+
+
+// =================================
+// تایپ متن نامه
+// =================================
+
+function replayLetter() {
+
+    clearInterval(typingTimer);
+
+    typingIndex = 0;
+
+    $("letterText").textContent = "";
+
+    $("signature").style.display = "none";
+
+    typingTimer = setInterval(() => {
+
+        $("letterText").textContent += message[typingIndex];
+
+        typingIndex++;
+
+        if (typingIndex >= message.length) {
+
+            clearInterval(typingTimer);
+
+            $("signature").style.display = "block";
+        }
+
+    }, 65);
+}
+
+
+// =================================
+// قلب های شناور
+// =================================
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 700);
+
+
+// =================================
+// شروع سایت
+// =================================
+
+function startSite() {
+
+    if (status === "opened") {
+
+        // اگر نامه قبلاً باز شده، دوباره همان نامه نمایش داده می‌شود.
+
+        showScreen("letterScreen");
+        replayLetter();
+
+    } else if (status === "envelope") {
+
+        showScreen("envelopeScreen");
+
+    } else {
+
+        showScreen("waitingScreen");
+
+        updateTimer();
+
+        timerInterval = setInterval(updateTimer, 1000);
+    }
+}
+
+startSite();
+
+</script>
+
+</body>
+</html>
